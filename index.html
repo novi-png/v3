@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>soal Random</title>
+<style>
+    :root {
+        --bg-dark: #0f172a;
+        --card-dark: rgba(30, 41, 59, 0.7);
+        --text-dark: #fff;
+        --bg-light: #e2e8f0;
+        --card-light: #fff;
+        --text-light: #000;
+        --neon: #0ff;
+    }
+
+    body {
+        background: var(--bg-dark);
+        font-family: "Poppins", sans-serif;
+        color: var(--text-dark);
+        text-align: center;
+        padding: 0 30px;
+        transition: 2s;
+    }
+
+    h1 {
+        text-shadow: 0 0 20px var(--neon);
+        font-size: 18px;
+        animation: fadeIn 1s;
+    }
+
+    .box {
+        margin: auto;
+        margin-top: 40px;
+        padding: 25px;
+        width: 90%;
+        max-width: 450px;
+        background: var(--card-dark);
+        border-radius: 15px;
+        box-shadow: 0 0 20px var(--neon);
+        backdrop-filter: blur(6px);
+        transition: 0.4s;
+        animation: fadeIn 1s;
+    }
+
+    #soal, #jawaban, #status, #skor {
+        margin-top: 15px;
+        font-size: 20px;
+        min-height: 40px;
+        animation: fadeIn 0.8s;
+    }
+
+    .neon {
+        color: var(--neon);
+        text-shadow: 0 0 12px var(--neon);
+    }
+    button {
+        margin-top: 15px;
+        margin-bottom: 5px;
+        padding: 10px 22px;
+        border: none;
+        background: var(--neon);
+        color: #000;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 8px;
+        font-size: 16px;
+        box-shadow: 0 0 15px var(--neon);
+        transition: 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px var(--neon);
+    }
+
+    .input-box {
+        margin-top: 15px;
+    }
+
+    input {
+        padding: 10px;
+        width: 80%;
+        border-radius: 6px;
+        border: none;
+        font-size: 16px;
+        text-align: center;
+        outline: none;
+        margin-top: 8px;
+    }
+    
+    /* Fade-in animation */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    #jam {
+      font-size: 40px;
+      font-weight: bold;
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff;
+      margin-top: 20px;
+    }
+    /* === MARQUEE === */
+    .marquee {
+      background-color: #0f172a;
+      padding: 10px;
+      color: #00ffff;
+      font-weight: bold;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee span {
+      display: inline-block;
+      animation: scrollText 12s linear infinite;
+    }
+
+    @keyframes scrollText {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+</style>
+</head>
+<body>
+<h1 class="neon">🔥Soal Random by novXploit🔥</h1>
+<button onclick="toggleMode()">Mode: Dark / Light</button>
+
+<div class="box" id="card">
+    <div id="skor" class="neon">Skor: 0</div>
+    <div id="soal" class="neon">(Klik Soal Baru)</div>
+    <div class="input-box">
+        <input type="text" id="jawabanUser" placeholder="Tulis jawaban di sini...">
+    </div>
+
+    <button onclick="soalBaru()">Soal Baru🚀</button>
+    <button onclick="cekJawaban()">Cek Jawaban🚀</button>
+    <div id="status"></div>
+<div id="jam"></div>
+<div class="marquee">
+    <span>✨ THANK YOU FOR ANSWERING MY QUESTIONS ✨</span>
+  </div>
+<p>© 2025 zero sadboy | soal random </p>
+<script>
+    const data = [
+        { soal: "1. Apa ibu kota indonesia ?", jawab: "jakarta" },
+        { soal: "2. Nama planet terbesar di tata surya ?", jawab: "Jupiter" },
+        { soal: "3. Apa ibu kota jepang ?", jawab: "tokyo" },
+        { soal: "4. Nama alat untuk mengetik di layar monitor ?", jawab: "keyboard" },
+        { soal: "5. Tahun berapa indonesia merdeka ?", jawab: "1945" },
+        { soal: "6. (kursi) terjemahkan ke dalam bahasa inggris", jawab: "chair" },
+        { soal: "7. (meja) terjemahkan ke dalam bahasa inggris", jawab: "table" },
+        { soal: "8. (ohayo gozaimasu) terjemahkan ke dalam bahasa indonesia (", jawab: "selamat pagi" },
+        { soal: "9. (konbanwa) terjemahkan ke dalam bahasa indonesia", jawab: "selamat malam" },
+        { soal: "10. (sayonara) terjemahkan ke dalam bahasa indonesia", jawab: "selamat tinggal" }
+    ];
+
+    let index = null;
+    let skor = 0;
+
+    function soalBaru() {
+        index = Math.floor(Math.random() * data.length);
+        document.getElementById("soal").innerText = data[index].soal;
+        document.getElementById("jawabanUser").value = "";
+        document.getElementById("status").innerText = "";
+    }
+
+    function cekJawaban() {
+        if (index === null) return;
+
+        let user = document.getElementById("jawabanUser").value.trim().toLowerCase();
+        let benar = data[index].jawab.toLowerCase();
+
+        let status = document.getElementById("status");
+
+        if (user === benar) {
+            skor++;
+            status.innerHTML = "<span class='neon'>Jawaban Benar! 🎉</span>";
+        } else {
+            status.innerHTML = "<span style='color:#f87171;'>Salah! Jawaban: " + data[index].jawab + "</span>";
+        }
+
+        document.getElementById("skor").innerText = "Skor: " + skor;
+    }
+
+    function toggleMode() {
+        let body = document.body;
+        let card = document.getElementById("card");
+
+        if (body.style.background === "var(--bg-light)") {
+            body.style.background = "var(--bg-dark)";
+            body.style.color = "var(--text-dark)";
+            card.style.background = "var(--card-dark)";
+        } else {
+            body.style.background = "var(--bg-light)";
+            body.style.color = "var(--text-light)";
+            card.style.background = "var(--card-light)";
+        }
+    }
+    // JAM DIGITAL
+    function padZero(num) { return (num < 10 ? '0' : '') + num; }
+    function updateJam() {
+      const now = new Date();
+      const jam = padZero(now.getHours());
+      const menit = padZero(now.getMinutes());
+      const detik = padZero(now.getSeconds());
+      document.getElementById('jam').textContent = `${jam}:${menit}:${detik}`;
+      setTimeout(updateJam, 1000);
+    }
+    updateJam();
+</script>
+
+</body>
+</html>
